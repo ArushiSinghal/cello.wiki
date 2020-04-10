@@ -1,0 +1,61 @@
+## [Install hub](https://github.com/github/hub#installation)
+
+For installing and configuring Git refer to [installation Guide] (https://www.linode.com/docs/development/version-control/how-to-install-git-and-clone-a-github-repository/)
+ 
+## Clone and Fork the project
+
+```bash
+$ git clone https://github.com/hyperledger/cello.git
+$ cd cello
+$ hub fork --remote-name=origin
+$ git branch master --set-upstream-to origin/master
+```
+
+If ask for the github password, provide the access token as password. Now there will be a `cello` repo under your own github account.
+
+Check the .git/config file, there will be two remotes:
+
+* `origin`: Your own repo, and the `master` branch will track it;
+* `upstream`: The official `hyperledger/cello` repo.
+
+You only need to do this forking once.
+
+## Contribute code
+
+Sync your repo with the official one. 
+
+Checkout a new feature branch, commit the code change and push to your repo. Suppose your issue number is `xxx`.
+
+```bash
+$ git fetch upstream master && git rebase FETCH_HEAD && git push -f origin
+$ hub checkout -b issue-xxx
+$ # do the code change at fix_bug branch
+$ hub commit -a -s
+$ hub push --set-upstream origin issue-xxx
+```
+
+Commit message policy
+
+```
+[#issue-no] Short Title
+
+Detailed Commit Message
+
+Close #issue-no
+```
+
+And if you want to auto close related issue, can see the [closing-issues-using-keywords](https://help.github.com/en/github/managing-your-work-on-github/closing-issues-using-keywords).
+
+## Create a pull request
+
+```bash
+$ hub pull-request [-b upstream:master] [-r <REVIEWERS> ]
+```
+
+After review an approved, you can delete the issue branch.
+
+```bash
+$ git fetch upstream master && git rebase FETCH_HEAD && git push -f origin
+$ git push -d origin issue-xxx
+$ git branch -d issue-xxx
+```
