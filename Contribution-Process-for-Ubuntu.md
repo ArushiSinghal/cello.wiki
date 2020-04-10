@@ -1,6 +1,14 @@
-## [Install hub](https://github.com/github/hub#installation)
+## [Install and configure Git](https://www.linode.com/docs/development/version-control/how-to-install-git-and-clone-a-github-repository/)
 
-For installing and configuring Git refer to [installation Guide] (https://www.linode.com/docs/development/version-control/how-to-install-git-and-clone-a-github-repository/)
+On Linux, you can use
+```bash
+sudo apt-get update
+sudo apt-get install git -y
+# Configure the username, replace First Last:
+git config --global user.name "First Last"
+#Configure the email, replace example@example.com:
+git config --global user.email "example@example.com"
+```
  
 ## Clone and Fork the project
 
