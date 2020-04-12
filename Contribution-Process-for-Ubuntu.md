@@ -9,6 +9,13 @@ git config --global user.name "First Last"
 #Configure the email, replace example@example.com:
 git config --global user.email "example@example.com"
 ```
+
+## [Install Hub](https://github.com/github/hub#installation)
+
+On Linux, you can use
+```bash
+sudo snap install hub --classic
+```
  
 ## Clone and Fork the project
 
