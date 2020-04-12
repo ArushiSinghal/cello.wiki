@@ -20,7 +20,7 @@ sudo snap install hub --classic
 ## Clone and Fork the project
 
 ```bash
-$ git clone https://github.com/hyperledger/cello.git
+$ hub clone https://github.com/hyperledger/cello.git
 $ cd cello
 $ hub fork --remote-name=origin
 $ git branch master --set-upstream-to origin/master
